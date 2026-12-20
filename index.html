@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>レンタル社長｜社長の頭だけ、貸します。名義は貸しません。</title>
-<meta name="description" content="その会社にいない「社長役の頭」を月額で外付けするサービス。貸すのは判断と視点。登記も肩書も名刺も貸しません。月額5万円〜（税別）、リモート、役割契約。">
+<meta name="description" content="その会社にいない「社長役の頭」を外付けするサービス。貸すのは判断と視点。登記も肩書も名刺も貸しません。基本料0円、要るときだけ判断を足せます。リモート。">
 <link rel="canonical" href="https://rental-shacho.jp/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="レンタル社長｜社長の頭だけ、貸します。">
-<meta property="og:description" content="判断が止まっている会社に、判断が回る構造をつくる。月額5万円〜、リモート、役割契約。">
+<meta property="og:description" content="判断が止まっている会社に、判断が回る構造をつくる。基本料0円、要るときだけ足す。リモート。">
 <meta property="og:url" content="https://rental-shacho.jp/">
 <meta property="og:site_name" content="レンタル社長">
 <meta property="og:image" content="https://rental-shacho.jp/og-image.jpg">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="レンタル社長｜社長の頭だけ、貸します。">
-<meta name="twitter:description" content="判断が止まっている会社に、判断が回る構造をつくる。月額5万円〜、リモート、役割契約。">
+<meta name="twitter:description" content="判断が止まっている会社に、判断が回る構造をつくる。基本料0円、要るときだけ足す。リモート。">
 <meta name="twitter:image" content="https://rental-shacho.jp/og-image.jpg">
 
 <!-- Google tag (gtag.js) — G-PY4F2QPE00 を差し替える -->
@@ -60,6 +60,10 @@ p{margin:0}
 .btn.dark{background:var(--ink);height:40px;padding:0 20px;font-size:14px}
 .btn.dark:hover{background:#000}
 .mute{color:var(--mute);font-size:14px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn[aria-disabled=true]{opacity:.4;cursor:default}
 
 /* nav */
 .nav{height:72px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(244,241,234,.92);backdrop-filter:blur(6px);z-index:10}
@@ -68,7 +72,7 @@ p{margin:0}
 .brand b{font-family:var(--serif);font-size:22px;font-weight:800;letter-spacing:.04em}
 .brand span{font-size:12px;color:var(--mute);letter-spacing:.08em}
 .nav ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500}
-.nav ul a{color:var(--ink);text-decoration:none}
+.nav ul a{color:var(--ink);text-decoration:none;white-space:nowrap}
 .nav ul a:not(.btn):hover{color:var(--accent)}
 .nav ul a.btn{color:#fff}
 .brand b{white-space:nowrap}
@@ -110,28 +114,43 @@ p{margin:0}
 .panel.light li .mk{color:#9a9385}
 .note{margin-top:32px;font-size:15px;color:var(--mute)}
 
-/* plans */
-.plans-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
-.plans-head p{font-size:14px;color:var(--mute);max-width:440px}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px;align-items:stretch}
-.plan{padding:36px 32px 40px;background:var(--bg);border-radius:6px;display:flex;flex-direction:column;gap:24px;position:relative;text-decoration:none;color:inherit}
-.plan.dark{background:var(--ink);color:var(--bg)}
-.plan .tag{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--mute)}
-.plan.dark .tag{color:var(--mute2)}
-.plan h3{font-size:28px;margin-top:10px}
-.plan .price{display:flex;align-items:baseline;gap:6px}
-.plan .price b{font-family:var(--serif);font-size:44px;font-weight:800;line-height:1}
-.plan .price span{font-size:18px;font-weight:700}
-.plan .price small{font-size:13px;color:var(--mute)}
-.plan.dark .price small{color:var(--mute2)}
-.plan .desc{font-size:15px;color:var(--ink2)}
-.plan.dark .desc{color:var(--line)}
-.plan ul{list-style:none;margin:0;padding:8px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;font-size:14px}
-.plan.dark ul{border-color:#3a3730}
-.plan li::before{content:"— ";color:var(--accent)}
-.plan .ref{font-size:13px;color:var(--mute)}
-.plan.dark .ref{color:var(--mute2)}
-.plan .badge{position:absolute;top:20px;right:20px;font-size:12px;font-weight:700;letter-spacing:.08em;padding:6px 12px;background:var(--accent);color:#fff;border-radius:3px}
+/* toppings（スマホの形が基本。広い画面の差分は下の min-width で足す） */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.sec-head p{font-size:14px;color:var(--mute);max-width:440px}
+.first-check{margin-top:12px}
+.check{display:inline-flex;align-items:center;gap:10px;min-height:40px;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer}
+.tgroup{margin-top:40px}
+.tgroup h3{font-size:22px}
+.tgroup .gnote{font-size:14px;color:var(--mute);margin-top:6px}
+.tlist{margin-top:16px;background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.topping{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:20px;border-bottom:1px solid #e6e1d6}
+.topping:last-child{border-bottom:0}
+.topping.on{background:var(--bg);box-shadow:inset 3px 0 0 var(--accent)}
+.t-body{flex:1 0 100%}
+.t-name{margin:0;font-size:18px;font-weight:700;line-height:1.5}
+.t-desc{font-size:15px;line-height:1.8;color:var(--ink3);margin-top:4px}
+.t-sub{font-size:13px;line-height:1.7;color:var(--mute);margin-top:6px}
+.t-price{display:flex;align-items:baseline;gap:4px;margin-right:auto;white-space:nowrap}
+.t-price b{font-family:var(--serif);font-size:28px;font-weight:800;line-height:1}
+.t-price span{font-size:15px;font-weight:700}
+.t-price small{font-size:12px;color:var(--mute)}
+.t-ctl{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto}
+.t-lock{font-size:13px;color:var(--mute)}
+.btn.sm{height:40px;padding:0 20px;font-size:14px;white-space:nowrap}
+.btn.ghost,.topping.on .t-toggle{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.ghost:hover,.topping.on .t-toggle:hover{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.sq{width:40px;padding:0;font-size:18px}
+.stepper{display:inline-flex;align-items:center;gap:4px}
+.stepper .qty{min-width:28px;text-align:center;font-size:16px;font-weight:700}
+
+/* estimate bar */
+.estbar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.estbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px}
+.est-sums{display:flex;flex-direction:column;min-width:0;font-size:12px;line-height:1.6}
+.est-sums b{font-size:14px}
+.estbar .btn{height:44px;padding:0 12px;font-size:13px;flex-shrink:0;white-space:nowrap}
+.estbar .btn:focus-visible{outline-color:#fff}
+html.has-bar{scroll-padding-bottom:88px}
 
 /* report */
 .report .wrap{display:flex;gap:64px;align-items:center}
@@ -149,7 +168,7 @@ p{margin:0}
 /* terms */
 .terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:40px;font-size:15px}
 .terms div{display:flex;gap:20px;padding:18px 0;border-bottom:1px solid var(--line3)}
-.terms b{flex-shrink:0;width:120px;color:var(--ink3)}
+.terms b{flex-shrink:0;width:7.5em;color:var(--ink3)}
 
 /* who lends */
 .person .wrap{display:flex;gap:64px;align-items:flex-start}
@@ -177,8 +196,23 @@ input,select,textarea{width:100%;padding:0 14px;border:1px solid var(--line2);bo
 input,select{height:48px}
 textarea{padding:12px 14px;line-height:1.7;resize:vertical;min-height:140px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;padding:0;margin:0;flex-shrink:0;accent-color:var(--accent)}
+form{scroll-margin-top:88px}
+form:focus{outline:0}
+fieldset.field{display:block;min-width:0;margin:0;padding:0;border:0}
+legend,.flabel{padding:0;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--ink3)}
+.opts{display:flex;flex-direction:column}
+.opt{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer}
+.picked{gap:10px;padding:16px;background:var(--white);border:1px solid var(--line2);border-radius:4px}
+.picked:focus{outline:2px solid var(--accent);outline-offset:1px}
+.picked .flabel{margin-bottom:0}
+.picked ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.picked li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+.picked li.auto{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+.picked-sum{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .thanks{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.6;padding:24px 0}
+.thanks:focus{outline:0}
 .err{font-size:14px;color:var(--accent);display:none}
 
 /* footer */
@@ -186,10 +220,23 @@ footer{padding:32px 0;font-size:12px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px;margin-bottom:16px}
 
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (min-width:720px){
+  .estbar .wrap{gap:24px;padding:0 24px}
+  .est-sums{flex-direction:row;gap:28px;font-size:14px}
+  .est-sums b{font-size:15px}
+  .estbar .btn{padding:0 24px;font-size:14px}
+}
+@media (min-width:900px){
+  .topping{display:grid;grid-template-columns:minmax(0,1fr) 190px 200px;gap:24px;padding:24px 28px}
+  .t-price{margin-right:0;justify-content:flex-end}
+  .t-ctl{margin-left:0}
+}
 @media (max-width:960px){
   .hero h1{font-size:56px}
   .stamp{width:220px;height:220px}
-  .cards,.plans{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .brand span{display:none}
   .report .wrap,.contact .wrap,.person .wrap{flex-direction:column;align-items:stretch}
   .sheet,form{width:100%}
   .person .head{width:auto}
@@ -204,9 +251,7 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
   .hero .sub{font-size:20px}
   .stamp{width:160px;height:160px;align-self:flex-end;margin-top:-24px}
   .nav ul li:not(:last-child){display:none}
-  .brand span{display:none}
   .two,.terms,.row{grid-template-columns:1fr}
-  .terms b{width:96px}
   form{padding:24px}
   .contact{padding:64px 0}
   .contact-text h2{font-size:32px}
@@ -220,10 +265,11 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
   <div class="wrap">
     <a class="brand" href="#top"><b>レンタル社長</b><span>by Comfortable Noise</span></a>
     <ul>
-      <li><a href="#plans">プラン</a></li>
+      <li><a href="#flow">しくみ</a></li>
+      <li><a href="#toppings">トッピング</a></li>
       <li><a href="#report">判断レポート</a></li>
       <li><a href="#terms">契約のこと</a></li>
-      <li><a class="btn dark" href="#contact" data-cta="nav">相談する</a></li>
+      <li><a class="btn dark" href="#contact" data-cta="nav">はじめる</a></li>
     </ul>
   </div>
 </header>
@@ -233,13 +279,14 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
 <section class="hero" data-section="hero">
   <div class="wrap">
     <div class="hero-text">
-      <span class="eyebrow">月額制・役割契約・リモート</span>
+      <span class="eyebrow">基本料0円・要るときだけ・リモート</span>
       <h1>社長の頭だけ、<br>貸します。</h1>
       <p class="sub">名義は貸しません。</p>
-      <p class="lead">その会社にいない「社長役の頭」を、月額で外付けするサービスです。貸すのは判断と視点。登記も肩書も名刺も、貸しません。判断が止まっている会社に、判断が回る構造をつくります。</p>
+      <p class="lead">その会社にいない「社長役の頭」を、外付けするサービスです。貸すのは判断と視点。登記も肩書も名刺も、貸しません。判断が止まっている会社に、判断が回る構造をつくります。基本料は0円。要るときだけ、判断を足します。</p>
       <div class="cta">
         <a class="btn" href="#contact" data-cta="hero">まず30分、話を聞く</a>
-        <span class="mute">月額 50,000円〜（税別）・最低3か月</span>
+        <!-- 価格の記載箇所その1（もう1か所はトッピングの各行）。変えるときは README「価格を変えるとき」を見る -->
+        <span class="mute">登録0円・1時間 7,000円（税別）から・月額もあります</span>
       </div>
     </div>
     <svg class="stamp" viewBox="0 0 300 300" role="img" aria-label="社長の印">
@@ -293,7 +340,7 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
           <li><span class="mk">×</span><span>肩書・名刺・「社長」としての対外同席</span></li>
           <li><span class="mk">×</span><span>実務作業・成果物の制作</span></li>
           <li><span class="mk">×</span><span>判断の結果責任・保証</span></li>
-          <li><span class="mk">×</span><span>契約時間の消化 — 時間ではなく、役割で契約します</span></li>
+          <li><span class="mk">×</span><span>時間つぶしの同席 — 判断のない場に、ただ居ること</span></li>
         </ul>
       </div>
     </div>
@@ -301,45 +348,157 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
   </div>
 </section>
 
-<section class="section alt" id="plans" data-section="plans">
+<section class="section alt" id="flow" data-section="flow">
   <div class="wrap">
-    <div class="plans-head">
-      <div><span class="eyebrow">PLANS</span><h2>プラン</h2></div>
-      <p>すべて月額・税別。<br>「月○時間」は契約に書きません。役割と、応答の形で契約します。</p>
+    <span class="eyebrow">HOW IT WORKS</span>
+    <h2>登録は0円。<br>要るときだけ足す。</h2>
+    <div class="cards">
+      <div class="card"><span class="num">01</span><h3>登録する（0円）</h3><p>基本契約を結ぶだけです。維持費はかかりません。</p></div>
+      <div class="card"><span class="num">02</span><h3>会社を把握する回（最初の1回だけ）</h3><p>90分。貴社の構造と、いま止まっている判断を一枚にまとめます。以後の判断はこれを土台にします。</p></div>
+      <div class="card"><span class="num">03</span><h3>要るときにトッピング</h3><p>1時間だけ、今週だけ、毎月。要る分だけ足します。使わない月は0円です。</p></div>
     </div>
-    <div class="plans">
-      <a class="plan" href="#contact" data-plan="async">
-        <div><span class="tag">ASYNC</span><h3>非同期の社長</h3></div>
-        <div class="price"><b>5</b><span>万円</span><small>／月・税別</small></div>
-        <p class="desc">テキストで判断を返します。定例は持ちません。判断の型を見るための入口。</p>
-        <ul><li>週1回、まとめて返答</li><li>判断依頼の件数制限なし</li><li>判断レポートを都度作成</li></ul>
-        <p class="ref">目安：税理士の顧問料と同じくらい</p>
-      </a>
-      <a class="plan dark" href="#contact" data-plan="attend">
-        <span class="badge">おすすめ</span>
-        <div><span class="tag">ATTEND</span><h3>同席する社長</h3></div>
-        <div class="price"><b>20</b><span>万円</span><small>／月・税別</small></div>
-        <p class="desc">月1〜2回、経営会議に同席し、その場で判断の枝を切ります。非同期の判断も含みます。</p>
-        <ul><li>月1〜2回の経営会議に同席（リモート）</li><li>週1回の非同期返答</li><li>議事 ＋ 判断レポート</li></ul>
-        <p class="ref">目安：非常勤役員ひとり分</p>
-      </a>
-      <a class="plan" href="#contact" data-plan="righthand">
-        <div><span class="tag">RIGHT HAND</span><h3>右腕の社長</h3></div>
-        <div class="price"><b>50</b><span>万円</span><small>／月・税別</small></div>
-        <p class="desc">週1で同席し、経営会議そのものを設計します。実質、社長の右腕を務めます。</p>
-        <ul><li>週1回の同席（リモート）</li><li>経営会議の設計・運営</li><li>随時の返答、議事 ＋ 判断レポート</li></ul>
-        <p class="ref">目安：右腕を雇うより安い（1社限定）</p>
-      </a>
-    </div>
-    <p class="note">現地訪問は別途。同席はすべてリモートで行います。</p>
   </div>
 </section>
 
-<section class="section report" id="report" data-section="report">
+<!--
+  トッピング。価格の記載箇所その2（もう1か所はヒーローの価格行）。
+  各行の data 属性が正本：data-id / data-group / data-price（整数・税別・円）/ data-max（数量上限）。
+  JavaScript に数字は書かない。価格を変えるときは data-price と、同じ行の表示（.t-price b）をそろえて直す。
+  足す・外す・数量のボタンと下部の帯は JavaScript が後付けする。切れていても名称・内容・価格は読める。
+-->
+<section class="section" id="toppings" data-section="toppings">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">TOPPINGS</span><h2>トッピング</h2></div>
+      <p>要るときに、要る分だけ足します。<br>使わない月の請求は0円です。</p>
+    </div>
+
+    <div class="tgroup">
+      <h3>はじめの1回</h3>
+      <div class="first-check" id="first-check" hidden>
+        <label class="check"><input type="checkbox" id="is-first" checked> はじめての利用です</label>
+      </div>
+      <div class="tlist">
+        <div class="topping" data-id="T0" data-group="first" data-price="10000" data-max="1">
+          <div class="t-body">
+            <h4 class="t-name">会社を把握する回</h4>
+            <p class="t-desc">リモート90分と、事前資料の読み込み。貴社の構造と「いま止まっている判断」を一枚（把握メモ）にまとめます。</p>
+            <p class="t-sub">はじめての方には必ず付きます。2回目以降は不要です。</p>
+          </div>
+          <p class="t-price"><b>10,000</b><span>円</span><small>／1回・税別</small></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tgroup">
+      <h3>時間で足す</h3>
+      <p class="gnote">買うのは時間ではなく、判断を出す枠です。60分で判断が出なければ、出なかった理由と、次に要る材料を判断レポートに書きます。</p>
+      <div class="tlist">
+        <div class="topping" data-id="T1" data-group="time" data-price="7000" data-max="10">
+          <div class="t-body">
+            <h4 class="t-name">1時間だけ</h4>
+            <p class="t-desc">リモート60分、または60分相当の非同期返答。判断レポート付き。</p>
+          </div>
+          <p class="t-price"><b>7,000</b><span>円</span><small>／1時間・税別</small></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tgroup">
+      <h3>期間で足す</h3>
+      <p class="gnote">期間のあいだ、判断を出す枠をあけておきます。</p>
+      <div class="tlist">
+        <div class="topping" data-id="T2" data-group="period" data-price="15000" data-max="1">
+          <div class="t-body">
+            <h4 class="t-name">24時間 聞き放題</h4>
+            <p class="t-desc">開始から24時間、非同期で何件でも受けます。返答は当日中。</p>
+          </div>
+          <p class="t-price"><b>15,000</b><span>円</span><small>／24時間・税別</small></p>
+        </div>
+        <div class="topping" data-id="T3" data-group="period" data-price="40000" data-max="1">
+          <div class="t-body">
+            <h4 class="t-name">1週間 聞き放題</h4>
+            <p class="t-desc">開始から7日間、非同期で何件でも受けます。返答は翌営業日まで。</p>
+          </div>
+          <p class="t-price"><b>40,000</b><span>円</span><small>／7日間・税別</small></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tgroup">
+      <h3>場面で足す</h3>
+      <p class="gnote">同席は社内の場に限ります。商談や、取引先との打ち合わせには同席しません。</p>
+      <div class="tlist">
+        <div class="topping" data-id="S1" data-group="scene" data-price="10000" data-max="5">
+          <div class="t-body">
+            <h4 class="t-name">書類を1件見る</h4>
+            <p class="t-desc">見積書・契約書・提案書など1件。2営業日以内に、Yes／No と理由を返します。</p>
+          </div>
+          <p class="t-price"><b>10,000</b><span>円</span><small>／1件・税別</small></p>
+        </div>
+        <div class="topping" data-id="S2" data-group="scene" data-price="20000" data-max="5">
+          <div class="t-body">
+            <h4 class="t-name">社内の会議に同席</h4>
+            <p class="t-desc">社内の会議に、リモートで60分まで同席します。前後の整理と、判断レポート付き。</p>
+          </div>
+          <p class="t-price"><b>20,000</b><span>円</span><small>／1回・税別</small></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tgroup">
+      <h3>毎月つける</h3>
+      <p class="gnote">「月○時間」は契約に書きません。役割と、応答の形で契約します。最低3か月。同時につけられるのは1つです。</p>
+      <div class="tlist">
+        <div class="topping" data-id="M1" data-group="monthly" data-price="50000" data-max="1">
+          <div class="t-body">
+            <h4 class="t-name">非同期の社長</h4>
+            <p class="t-desc">テキストで判断を返します。定例は持ちません。</p>
+            <p class="t-sub">週1回、まとめて返答／判断依頼の件数制限なし／判断レポートを都度作成。目安：税理士の顧問料と同じくらい</p>
+          </div>
+          <p class="t-price"><b>50,000</b><span>円</span><small>／月・税別</small></p>
+        </div>
+        <div class="topping" data-id="M2" data-group="monthly" data-price="200000" data-max="1">
+          <div class="t-body">
+            <h4 class="t-name">同席する社長</h4>
+            <p class="t-desc">月1〜2回、経営会議に同席し、その場で判断の枝を切ります。非同期の判断も含みます。</p>
+            <p class="t-sub">月1〜2回の経営会議に同席（リモート）／週1回の非同期返答／議事 ＋ 判断レポート。目安：非常勤役員ひとり分</p>
+          </div>
+          <p class="t-price"><b>200,000</b><span>円</span><small>／月・税別</small></p>
+        </div>
+        <div class="topping" data-id="M3" data-group="monthly" data-price="500000" data-max="1">
+          <div class="t-body">
+            <h4 class="t-name">右腕の社長</h4>
+            <p class="t-desc">週1で同席し、経営会議そのものを設計します。実質、社長の右腕を務めます。</p>
+            <p class="t-sub">週1回の同席（リモート）／経営会議の設計・運営／随時の返答、議事 ＋ 判断レポート。目安：右腕を雇うより安い（1社限定）</p>
+          </div>
+          <p class="t-price"><b>500,000</b><span>円</span><small>／月・税別</small></p>
+        </div>
+      </div>
+    </div>
+
+    <p class="note">価格はすべて税別です。現地訪問は別途ご相談ください。同席はすべてリモートで行います。</p>
+  </div>
+
+  <!-- 見積もりの帯。選択が1件以上あるときだけ JavaScript が出す。フォームが見えている間は隠す -->
+  <div class="estbar" id="estbar" role="region" aria-label="選んだトッピングの見積もり" hidden>
+    <div class="wrap">
+      <p class="est-sums">
+        <span data-show="once">単発 合計 <b><span data-out="once"></span>円</b>（税別）</span>
+        <span data-show="monthly">月額 <b><span data-out="monthly"></span>円／月</b>（税別）</span>
+      </p>
+      <button type="button" class="btn" id="est-go">この内容で相談する</button>
+    </div>
+  </div>
+  <p class="sr-only" id="est-live" aria-live="polite"></p>
+</section>
+
+<section class="section alt report" id="report" data-section="report">
   <div class="wrap">
     <div class="report-text">
       <div><span class="eyebrow">DELIVERABLE</span><h2>判断は、消費させません。<br>残します。</h2></div>
       <p>返した判断は、1件1枚の「判断レポート」として時系列で積みます。あのとき何を根拠に決めたかが、あとから見返せる。積み上がったレポートは、そのまま「この会社の判断基準」になります。契約が終わっても、手元に残る成果物です。</p>
+      <p>はじめの1回では、貴社の構造と、いま止まっている判断を一枚の「把握メモ」にまとめます。以後の判断レポートは、この一枚を土台にして積みます。</p>
       <p class="mute">同席した会議の議事は、決まったことと決めなかったことだけを書きます。情報を均等に並べた議事録は、読まれないので作りません。</p>
     </div>
     <div class="sheet" aria-label="判断レポートの構成">
@@ -355,22 +514,23 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
   </div>
 </section>
 
-<section class="section alt" id="terms" data-section="terms">
+<section class="section" id="terms" data-section="terms">
   <div class="wrap">
     <span class="eyebrow">TERMS</span>
     <h2>契約のこと</h2>
     <div class="terms">
-      <div><b>契約形態</b><span>準委任契約・月額・役割契約。時間は契約に書きません</span></div>
-      <div><b>最低期間</b><span>3か月。判断の癖が見えるまでの期間です</span></div>
-      <div><b>解約</b><span>1か月前の通知で解約できます</span></div>
-      <div><b>同席</b><span>リモート前提。現地訪問は追加料金</span></div>
-      <div><b>同業</b><span>同業の会社は同時にお受けしません。判断の中立性と秘密保持のためです</span></div>
+      <div><b>契約のかたち</b><span>準委任契約。登録時に基本契約を結び、トッピングはそのつどの申し込みで追加します</span></div>
+      <div><b>料金</b><span>登録・維持は0円。使ったトッピングの分だけ、月1回まとめて請求します</span></div>
+      <div><b>月額トッピング</b><span>役割契約です。「月○時間」は契約に書きません。最低3か月、解約は1か月前の通知</span></div>
+      <div><b>把握メモの期限</b><span>最後のご利用から180日あくと、把握する回をもう一度お願いします。貴社の事情が変わっているためです</span></div>
+      <div><b>同席</b><span>リモート前提。社内の場に限ります。現地訪問は追加料金</span></div>
+      <div><b>同業</b><span>月額トッピングの契約中は、同業他社と同時に契約しません。判断の中立性と秘密保持のためです</span></div>
       <div><b>責任</b><span>判断の結果責任は貴社が負います。「社長」は呼称であり、会社法上の役員・代表者ではありません</span></div>
     </div>
   </div>
 </section>
 
-<section class="section person" data-section="person">
+<section class="section alt person" data-section="person">
   <div class="wrap">
     <div class="head"><span class="eyebrow">WHO LENDS</span><h2>貸すのは、<br>この人です</h2><img class="photo" src="profile.jpg" alt="長野 俊和" width="720" height="720" loading="lazy" decoding="async"></div>
     <div class="body">
@@ -394,25 +554,40 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
       </div>
     </div>
     <!-- action に GAS のウェブアプリURLを入れる -->
-    <form id="contact-form" action="https://script.google.com/macros/s/AKfycbyESkiuYE6TvgLuCSZsYeZiqUebwtvbrPaq0eoKVJBHBtrUa3RwrUq19CzmUubJwX7m/exec" method="post" novalidate>
+    <form id="contact-form" action="https://script.google.com/macros/s/AKfycbyESkiuYE6TvgLuCSZsYeZiqUebwtvbrPaq0eoKVJBHBtrUa3RwrUq19CzmUubJwX7m/exec" method="post" novalidate tabindex="-1" aria-label="相談フォーム">
       <div class="row">
         <div class="field"><label for="f-name">お名前</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
         <div class="field"><label for="f-company">会社名</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
       </div>
       <div class="field"><label for="f-email">メールアドレス</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="field">
-        <label for="f-plan">気になっているプラン</label>
-        <select id="f-plan" name="plan">
-          <option value="">まだ決めていない</option>
-          <option value="async">非同期の社長（5万円）</option>
-          <option value="attend">同席する社長（20万円）</option>
-          <option value="righthand">右腕の社長（50万円）</option>
-        </select>
+      <fieldset class="field">
+        <legend>ご希望</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="lead_type" value="talk" checked required> まず30分、話を聞く（無料）</label>
+          <label class="opt"><input type="radio" name="lead_type" value="register"> 登録したい（0円）</label>
+          <label class="opt"><input type="radio" name="lead_type" value="topping"> トッピングを申し込みたい</label>
+        </div>
+        <p class="mute" id="pick-hint" hidden>トッピングは<a href="#toppings">一覧</a>から選べます。決めていなければ、このまま送ってください。</p>
+      </fieldset>
+      <!-- 選んだトッピング。JavaScript が中身を入れる。金額は表示用の目安で、正本は各トッピングの data-price -->
+      <div class="field picked" id="picked" tabindex="-1" hidden>
+        <span class="flabel">選んだトッピング</span>
+        <ul id="picked-list"></ul>
+        <p class="picked-sum">
+          <span data-show="once">単発 合計 <b><span data-out="once"></span>円</b>（税別）</span>
+          <span data-show="monthly">月額 <b><span data-out="monthly"></span>円／月</b>（税別）</span>
+        </p>
+        <p class="mute">金額は目安です。</p>
       </div>
+      <input type="hidden" name="toppings_label" value="">
+      <input type="hidden" name="toppings" value="">
+      <input type="hidden" name="estimate_once" value="0">
+      <input type="hidden" name="estimate_monthly" value="0">
+      <input type="hidden" name="is_first" value="">
       <div class="field"><label for="f-issue">いま止まっている判断を、ひとつ</label><textarea id="f-issue" name="issue" rows="5" placeholder="例：営業を1人採用するかどうか、半年迷っている"></textarea></div>
       <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-      <p class="err" id="form-err">送信に失敗しました。時間をおいて再度お試しください。</p>
-      <button class="btn" type="submit" data-cta="contact">30分の相談を申し込む</button>
+      <p class="err" id="form-err" role="alert">送信に失敗しました。時間をおいて再度お試しください。</p>
+      <button class="btn" type="submit" data-cta="contact">この内容で送る</button>
     </form>
   </div>
 </section>
@@ -440,15 +615,6 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
     el.addEventListener('click', function () { track('cta_click', { location: el.dataset.cta }); });
   });
 
-  // プランカード
-  document.querySelectorAll('[data-plan]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      track('plan_click', { plan: el.dataset.plan });
-      var sel = document.getElementById('f-plan');
-      if (sel) sel.value = el.dataset.plan;
-    });
-  });
-
   // セクション表示（50%以上、1回だけ）
   if ('IntersectionObserver' in window) {
     var seen = {};
@@ -461,10 +627,217 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
     document.querySelectorAll('[data-section]').forEach(function (el) { io.observe(el); });
   }
 
-  // フォーム
+  // ---- トッピングの選択と見積もり ----------------------------------
+  // 価格と数量上限は各行の data 属性から読む。ここに数字は書かない。
+  // 状態はこの関数の中の変数だけで持つ（ブラウザ保存は使わない）。
   var form = document.getElementById('contact-form');
+  var contact = document.getElementById('contact');
+  var bar = document.getElementById('estbar');
+  var live = document.getElementById('est-live');
+  var firstBox = document.getElementById('is-first');
+  var pickedBox = document.getElementById('picked');
+  var pickedList = document.getElementById('picked-list');
+  var pickHint = document.getElementById('pick-hint');
+  var cards = {};      // id → 行の情報
+  var order = [];      // 表示順の id
+  var firstId = null;  // 「はじめの1回」の id（data-group="first" の行）
+  var picked = {};     // 利用者が自分で足したもの：id → 数量
+  var count = 0;       // いま入っている件数（自動で付く「はじめの1回」を含む）
+  var sent = false;    // 送信が済んだら帯を出さない
+
+  function mk(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  function actBtn(cls, act, id, text, label) {
+    var b = mk('button', cls, text);
+    b.type = 'button';
+    b.dataset.act = act;
+    b.dataset.id = id;
+    if (label) b.setAttribute('aria-label', label);
+    return b;
+  }
+
+  // 各行に操作を後付けする
+  document.querySelectorAll('.topping[data-id]').forEach(function (el) {
+    var c = {
+      id: el.dataset.id,
+      el: el,
+      group: el.dataset.group,
+      price: parseInt(el.dataset.price, 10) || 0,
+      max: parseInt(el.dataset.max, 10) || 1,
+      name: el.querySelector('.t-name').textContent.trim()
+    };
+    var shown = el.querySelector('.t-price b');
+    if (shown && shown.textContent.replace(/\D/g, '') !== String(c.price) && window.console) {
+      console.warn('価格の表示と data-price が食い違っています：' + c.id);
+    }
+    var ctl = mk('div', 't-ctl');
+    if (c.max > 1) {
+      c.stepper = mk('span', 'stepper');
+      c.dec = actBtn('btn sm sq ghost', 'dec', c.id, '−', c.name + ' を1つ減らす');
+      c.qty = mk('span', 'qty');
+      c.inc = actBtn('btn sm sq ghost', 'inc', c.id, '＋', c.name + ' を1つ増やす');
+      c.stepper.appendChild(c.dec);
+      c.stepper.appendChild(c.qty);
+      c.stepper.appendChild(c.inc);
+      ctl.appendChild(c.stepper);
+    }
+    if (c.group === 'first') {
+      if (!firstId) firstId = c.id;
+      c.lock = mk('span', 't-lock', '含めています');
+      ctl.appendChild(c.lock);
+    }
+    c.toggle = actBtn('btn dark t-toggle', 'toggle', c.id, '足す');
+    ctl.appendChild(c.toggle);
+    el.appendChild(ctl);
+    cards[c.id] = c;
+    order.push(c.id);
+  });
+
+  // 「はじめての利用」が ON で、ほかに1件でも入っていれば「はじめの1回」が自動で付く（外せない）
+  function autoFirst() {
+    return !!firstId && firstBox.checked && order.some(function (id) { return id !== firstId && picked[id]; });
+  }
+  function qtyOf(id) {
+    return id === firstId && autoFirst() ? 1 : (picked[id] || 0);
+  }
+  // いまの選択。単発と月額は足し合わせず、別々に持つ
+  function selection() {
+    var s = { items: [], once: 0, monthly: 0, hasOnce: false, hasMonthly: false };
+    order.forEach(function (id) {
+      var c = cards[id], q = qtyOf(id);
+      if (!q) return;
+      s.items.push({ c: c, qty: q });
+      if (c.group === 'monthly') { s.monthly += c.price * q; s.hasMonthly = true; }
+      else { s.once += c.price * q; s.hasOnce = true; }
+    });
+    s.ids = s.items.map(function (i) { return i.c.id + 'x' + i.qty; }).join(',');
+    s.label = s.items.map(function (i) { return i.c.name + ' ×' + i.qty; }).join('、');
+    return s;
+  }
+  function yen(n) { return n.toLocaleString('ja-JP'); }
+
+  function setQty(id, n) {
+    var c = cards[id], cur = picked[id] || 0;
+    n = Math.max(0, Math.min(n, c.max));
+    if (n === cur) return;
+    if (n > cur && c.group === 'monthly') {   // 月額は同時に1つだけ
+      order.forEach(function (o) { if (o !== id && cards[o].group === 'monthly') setQty(o, 0); });
+    }
+    if (n) picked[id] = n; else delete picked[id];
+    track(n > cur ? 'topping_add' : 'topping_remove', { topping_id: id, topping_group: c.group });
+  }
+
+  function syncHint() {
+    pickHint.hidden = !(form.elements.lead_type.value === 'topping' && !count);
+  }
+  function syncForm(s, locked) {
+    var f = form.elements;
+    f.toppings.value = s.ids;
+    f.toppings_label.value = s.label;
+    f.estimate_once.value = s.once;
+    f.estimate_monthly.value = s.monthly;
+    f.is_first.value = firstBox.checked ? '1' : '0';
+    pickedList.textContent = '';
+    s.items.forEach(function (i) {
+      var auto = locked && i.c.id === firstId;
+      var li = mk('li', auto ? 'auto' : '');
+      li.appendChild(mk('span', '', i.c.name + ' ×' + i.qty));
+      li.appendChild(auto
+        ? mk('span', 't-lock', 'はじめての方に付きます')
+        : actBtn('btn sm ghost', 'drop', i.c.id, '外す', i.c.name + ' を外す'));
+      pickedList.appendChild(li);
+    });
+    pickedBox.hidden = !count;
+    syncHint();
+  }
+
+  // 帯はフォームが見えている間は出さない（入力欄と送信ボタンを隠さないため）
+  function updateBar() {
+    var r = contact.getBoundingClientRect();
+    var show = !sent && count > 0 && !(r.top < window.innerHeight && r.bottom > 0);
+    bar.hidden = !show;
+    document.documentElement.classList.toggle('has-bar', show);
+  }
+
+  // say：読み上げ用に、いま何をしたか。初期表示では渡さない
+  function render(say) {
+    var s = selection(), locked = autoFirst();
+    count = s.items.length;
+    order.forEach(function (id) {
+      var c = cards[id], q = qtyOf(id), isLocked = locked && id === firstId;
+      c.el.classList.toggle('on', q > 0);
+      c.toggle.textContent = q ? '外す' : '足す';
+      c.toggle.setAttribute('aria-label', c.name + (q ? ' を外す' : ' を足す'));
+      c.toggle.hidden = isLocked;
+      if (c.lock) c.lock.hidden = !isLocked;
+      if (c.stepper) {
+        c.stepper.hidden = !q;
+        c.qty.textContent = q || 1;
+        c.dec.setAttribute('aria-disabled', q <= 1);
+        c.inc.setAttribute('aria-disabled', q >= c.max);
+      }
+    });
+    document.querySelectorAll('[data-out]').forEach(function (el) { el.textContent = yen(s[el.dataset.out]); });
+    document.querySelectorAll('[data-show]').forEach(function (el) {
+      el.hidden = !(el.dataset.show === 'once' ? s.hasOnce : s.hasMonthly);
+    });
+    if (!sent) syncForm(s, locked);
+    updateBar();
+    if (say) announce(say, s);
+  }
+  // 合計が変わったら読み上げる（aria-live）
+  function announce(say, s) {
+    var sums = [];
+    if (s.hasOnce) sums.push('単発 合計 ' + yen(s.once) + '円（税別）');
+    if (s.hasMonthly) sums.push('月額 ' + yen(s.monthly) + '円／月（税別）');
+    live.textContent = say + '。' + (sums.join('、') || 'トッピングは選ばれていません') + '。';
+  }
+
+  // 足す・外す・数量（一覧の行と、フォーム内の「外す」の両方から来る）
+  function onAct(ev) {
+    var b = ev.target.closest('button[data-act]');
+    if (!b || b.getAttribute('aria-disabled') === 'true') return;
+    var id = b.dataset.id, act = b.dataset.act, cur = picked[id] || 0;
+    setQty(id, act === 'inc' ? cur + 1 : act === 'dec' ? cur - 1 : act === 'toggle' && !cur ? 1 : 0);
+    render(cards[id].name + (picked[id] ? ' ×' + picked[id] : ' を外しました'));
+    if (act === 'drop') {   // 押したボタンは消えるので、フォーカスの行き先を決めておく
+      (count ? pickedBox : form.querySelector('input[name=lead_type]:checked')).focus();
+    }
+  }
+  document.getElementById('toppings').addEventListener('click', onAct);
+  form.addEventListener('click', onAct);
+
+  firstBox.addEventListener('change', function () {
+    if (!firstBox.checked && firstId) setQty(firstId, 0);
+    render(firstBox.checked ? 'はじめての利用にしました' : '2回目以降の利用にしました');
+  });
+
+  document.getElementById('est-go').addEventListener('click', function () {
+    var s = selection();
+    track('estimate_to_form', { topping_ids: s.ids, estimate_once: s.once, estimate_monthly: s.monthly });
+    form.querySelector('input[name=lead_type][value=topping]').checked = true;
+    syncHint();
+    form.scrollIntoView();
+    // フォームの先頭に移す。次の Tab でお名前の欄に入る
+    form.focus({ preventScroll: true });
+    announce('フォームに選択内容を入れました', s);
+  });
+
+  window.addEventListener('scroll', updateBar, { passive: true });
+  window.addEventListener('resize', updateBar);
+  document.getElementById('first-check').hidden = false;
+  render();
+
+  // ---- フォーム ------------------------------------------------------
   var errBox = document.getElementById('form-err');
   var started = false;
+  form.addEventListener('change', function (ev) {
+    if (ev.target.name === 'lead_type') syncHint();
+  });
   form.addEventListener('focusin', function () {
     if (started) return;
     started = true;
@@ -489,20 +862,34 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
     var data = new FormData(form);
     data.append('referrer', document.referrer || '');
     data.append('ua', navigator.userAgent || '');
-    var plan = data.get('plan') || 'undecided';
+    // 計測に渡すのは選択と金額だけ。氏名・会社名・メール・自由記述は入れない
+    var lead = {
+      lead_type: data.get('lead_type') || '',
+      topping_ids: data.get('toppings') || '',
+      estimate_once: Number(data.get('estimate_once')) || 0,
+      estimate_monthly: Number(data.get('estimate_monthly')) || 0
+    };
 
     // GAS 宛て：headers を付けない（プリフライトを避ける）
     fetch(form.action, { method: 'POST', body: data })
       .then(function (res) { return res.json(); })
       .then(function (json) {
         if (!json || !json.ok) throw new Error((json && json.error) || 'unknown');
-        track('generate_lead', { plan: plan });
-        form.innerHTML = '<p class="thanks">受け付けました。<br>折り返しご連絡します。</p>';
+        track('generate_lead', lead);
+        form.innerHTML = '<p class="thanks" tabindex="-1">受け付けました。<br>折り返しご連絡します。</p>' +
+          (lead.estimate_once || lead.estimate_monthly
+            ? '<p class="mute">金額は目安です。内容を確認してから正式にご連絡します。</p>' : '');
+        form.querySelector('.thanks').focus();
+        sent = true;
+        picked = {};
+        render();
+        document.getElementById('first-check').hidden = true;
+        order.forEach(function (id) { cards[id].toggle.parentNode.hidden = true; });
       })
       .catch(function (err) {
         track('form_error', { reason: String(err && err.message || err) });
         btn.disabled = false;
-        btn.textContent = '30分の相談を申し込む';
+        btn.textContent = 'この内容で送る';
         errBox.textContent = '送信に失敗しました。時間をおいて再度お試しください。';
         errBox.style.display = 'block';
       });
