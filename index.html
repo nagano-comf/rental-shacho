@@ -46,7 +46,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.8;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}a:hover{color:var(--accent-dark)}
-h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.3;margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.3;margin:0;text-wrap:balance;word-break:auto-phrase}
 p{margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--accent)}
@@ -226,6 +226,12 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
   .est-sums{flex-direction:row;gap:28px;font-size:14px}
   .est-sums b{font-size:15px}
   .estbar .btn{padding:0 24px;font-size:14px}
+}
+@media (min-width:961px){
+  .report-text{flex:1 0 490px}
+  .sheet{flex-shrink:1}
+  .contact-text{flex:1 0 410px}
+  .contact form{flex-shrink:1}
 }
 @media (min-width:900px){
   .topping{display:grid;grid-template-columns:minmax(0,1fr) 190px 200px;gap:24px;padding:24px 28px}
@@ -585,7 +591,7 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
       <input type="hidden" name="estimate_monthly" value="0">
       <input type="hidden" name="is_first" value="">
       <div class="field"><label for="f-issue">いま止まっている判断を、ひとつ</label><textarea id="f-issue" name="issue" rows="5" placeholder="例：営業を1人採用するかどうか、半年迷っている"></textarea></div>
-      <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="hp" aria-hidden="true" inert><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <p class="err" id="form-err" role="alert">送信に失敗しました。時間をおいて再度お試しください。</p>
       <button class="btn" type="submit" data-cta="contact">この内容で送る</button>
     </form>
