@@ -291,8 +291,8 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
       <p class="lead">その会社にいない「社長役の頭」を、外付けするサービスです。貸すのは判断と視点。登記も肩書も名刺も、貸しません。判断が止まっている会社に、判断が回る構造をつくります。基本料は0円。要るときだけ、判断を足します。</p>
       <div class="cta">
         <a class="btn" href="#contact" data-cta="hero">まず30分、話を聞く</a>
-        <!-- 価格の記載箇所その1（もう1か所はトッピングの各行）。変えるときは README「価格を変えるとき」を見る -->
-        <span class="mute">登録0円・1時間 7,000円（税別）から・月額もあります</span>
+        <!-- 価格の記載箇所その1（もう1か所はトッピングの各行）。17,000円 ＝ はじめの1回（T0）＋ いちばん安い時間トッピング（T1）。変えるときは README「価格を変えるとき」を見る -->
+        <span class="mute">登録0円・はじめては <span id="hero-from">17,000</span>円（税別）から・月額もあります</span>
       </div>
     </div>
     <svg class="stamp" viewBox="0 0 300 300" role="img" aria-label="社長の印">
@@ -412,19 +412,19 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
 
     <div class="tgroup">
       <h3>期間で足す</h3>
-      <p class="gnote">期間のあいだ、判断を出す枠をあけておきます。</p>
+      <p class="gnote">期間のあいだ、非同期で判断を返します。返答の目安は、申し込みのときにお伝えします。</p>
       <div class="tlist">
         <div class="topping" data-id="T2" data-group="period" data-price="15000" data-max="1">
           <div class="t-body">
             <h4 class="t-name">24時間 聞き放題</h4>
-            <p class="t-desc">開始から24時間、非同期で何件でも受けます。返答は当日中。</p>
+            <p class="t-desc">開始から24時間、非同期で何件でも受けます。</p>
           </div>
           <p class="t-price"><b>15,000</b><span>円</span><small>／24時間・税別</small></p>
         </div>
         <div class="topping" data-id="T3" data-group="period" data-price="40000" data-max="1">
           <div class="t-body">
             <h4 class="t-name">1週間 聞き放題</h4>
-            <p class="t-desc">開始から7日間、非同期で何件でも受けます。返答は翌営業日まで。</p>
+            <p class="t-desc">開始から7日間、非同期で何件でも受けます。</p>
           </div>
           <p class="t-price"><b>40,000</b><span>円</span><small>／7日間・税別</small></p>
         </div>
@@ -438,7 +438,7 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
         <div class="topping" data-id="S1" data-group="scene" data-price="10000" data-max="5">
           <div class="t-body">
             <h4 class="t-name">書類を1件見る</h4>
-            <p class="t-desc">見積書・契約書・提案書など1件。2営業日以内に、Yes／No と理由を返します。</p>
+            <p class="t-desc">見積書・契約書・提案書など1件。Yes／No と理由を返します。</p>
           </div>
           <p class="t-price"><b>10,000</b><span>円</span><small>／1件・税別</small></p>
         </div>
@@ -528,7 +528,7 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
       <div><b>契約のかたち</b><span>準委任契約。登録時に基本契約を結び、トッピングはそのつどの申し込みで追加します</span></div>
       <div><b>料金</b><span>登録・維持は0円。使ったトッピングの分だけ、月1回まとめて請求します</span></div>
       <div><b>月額トッピング</b><span>役割契約です。「月○時間」は契約に書きません。最低3か月、解約は1か月前の通知</span></div>
-      <div><b>把握メモの期限</b><span>最後のご利用から180日あくと、把握する回をもう一度お願いします。貴社の事情が変わっているためです</span></div>
+      <div><b>把握メモの期限</b><span>ご利用の間が長くあいたときは、把握する回をもう一度お願いすることがあります。貴社の事情が変わっているためです</span></div>
       <div><b>同席</b><span>リモート前提。社内の場に限ります。現地訪問は追加料金</span></div>
       <div><b>同業</b><span>月額トッピングの契約中は、同業他社と同時に契約しません。判断の中立性と秘密保持のためです</span></div>
       <div><b>責任</b><span>判断の結果責任は貴社が負います。「社長」は呼称であり、会社法上の役員・代表者ではありません</span></div>
@@ -702,6 +702,15 @@ footer .privacy{font-size:12px;line-height:1.8;color:var(--mute);max-width:720px
     cards[c.id] = c;
     order.push(c.id);
   });
+
+  // ヒーローの「はじめては○円から」＝ はじめの1回 ＋ いちばん安い時間トッピング。食い違ったら知らせる
+  var heroFrom = document.getElementById('hero-from');
+  if (heroFrom && firstId && window.console) {
+    var cheapest = Math.min.apply(null, order.filter(function (id) { return cards[id].group === 'time'; }).map(function (id) { return cards[id].price; }));
+    if (heroFrom.textContent.replace(/\D/g, '') !== String(cards[firstId].price + cheapest)) {
+      console.warn('ヒーローの価格行が、トッピングの価格と合っていません');
+    }
+  }
 
   // 「はじめての利用」が ON で、ほかに1件でも入っていれば「はじめの1回」が自動で付く（外せない）
   function autoFirst() {
